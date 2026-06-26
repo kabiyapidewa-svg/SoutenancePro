@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des soutenances{% endblock %}
+
+{% block content %}
+    <h1>Liste des soutenances</h1>
+
+    <form method="get" action="{{ path('app_soutenance_index') }}" style="margin-bottom: 20px;">
+        <label for="date">Rechercher par date :</label>
+        <input type="date" id="date" name="date" value="{{ dateRecherche }}">
+        <button type="submit">Rechercher</button>
+        <a href="{{ path('app_soutenance_index') }}">Reinitialiser</a>
+    </form>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Description</th>
+                <th>Date</th>
+                <th>Heure</th>
+                <th>Etudiant</th>
+                <th>Salle</th>
+                <th>President</th>
+                <th>Rapporteur</th>
+                <th>Examinateur</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for soutenance in soutenances %}
+            <tr>
+                <td>{{ soutenance.id }}</td>
+                <td>{{ soutenance.description }}</td>
+                <td>{{ soutenance.date ? soutenance.date|date('d/m/Y') : '' }}</td>
+                <td>{{ soutenance.heure ? soutenance.heure|date('H:i') : '' }}</td>
+                <td>{{ soutenance.etudiant ? soutenance.etudiant.nom ~ ' ' ~ soutenance.etudiant.prenom : '' }}</td>
+                <td>{{ soutenance.salle ? soutenance.salle.code : '' }}</td>
+                <td>{{ soutenance.president ? soutenance.president.nom ~ ' ' ~ soutenance.president.prenom : '' }}</td>
+                <td>{{ soutenance.rapporteur ? soutenance.rapporteur.nom ~ ' ' ~ soutenance.rapporteur.prenom : '' }}</td>
+                <td>{{ soutenance.examinateur ? soutenance.examinateur.nom ~ ' ' ~ soutenance.examinateur.prenom : '' }}</td>
+                <td>
+                    <a href="{{ path('app_soutenance_show', {'id': soutenance.id}) }}">voir</a>
+                    <a href="{{ path('app_soutenance_edit', {'id': soutenance.id}) }}">modifier</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="10">Aucune soutenance trouvee</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_soutenance_new') }}">Programmer une nouvelle soutenance</a>
+{% endblock %}

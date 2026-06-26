@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Comptes utilisateurs{% endblock %}
+
+{% block content %}
+    <h1>Comptes utilisateurs</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nom</th>
+                <th>Prenom</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Enseignant lie</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.nom }}</td>
+                <td>{{ user.prenom }}</td>
+                <td>{{ user.email }}</td>
+                <td>
+                    {% if 'ROLE_ADMIN' in user.roles %}
+                        <span class="badge">Administrateur</span>
+                    {% elseif 'ROLE_ENSEIGNANT' in user.roles %}
+                        <span class="badge">Enseignant</span>
+                    {% endif %}
+                </td>
+                <td>{{ user.enseignant ? user.enseignant.nom ~ ' ' ~ user.enseignant.prenom : '-' }}</td>
+                <td>
+                    <a href="{{ path('app_admin_users_edit', {'id': user.id}) }}">modifier</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="7">Aucun compte trouve</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <p style="margin-top: 16px;">
+        <a href="{{ path('app_admin_users_new') }}">Creer un nouveau compte</a>
+    </p>
+{% endblock %}

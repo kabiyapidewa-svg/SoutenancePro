@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de bord enseignant{% endblock %}
+
+{% block content %}
+    <h1>Tableau de bord enseignant</h1>
+
+    {% if sansFiche %}
+        <p>Votre compte n'est associe a aucune fiche enseignant. Contactez l'administrateur.</p>
+    {% else %}
+        <div style="border: 1px solid #ccc; border-radius: 8px; padding: 20px; max-width: 250px; text-align: center; margin-bottom: 30px;">
+            <div style="font-size: 14px; color: #666;">Soutenances auxquelles vous participez</div>
+            <div style="font-size: 36px; font-weight: bold;">{{ soutenances|length }}</div>
+        </div>
+
+        <h2>Mes soutenances programmees</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Heure</th>
+                    <th>Etudiant</th>
+                    <th>Salle</th>
+                    <th>Mon role</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for soutenance in soutenances %}
+                <tr>
+                    <td>{{ soutenance.date ? soutenance.date|date('d/m/Y') : '' }}</td>
+                    <td>{{ soutenance.heure ? soutenance.heure|date('H:i') : '' }}</td>
+                    <td>{{ soutenance.etudiant ? soutenance.etudiant.nom ~ ' ' ~ soutenance.etudiant.prenom : '' }}</td>
+                    <td>{{ soutenance.salle ? soutenance.salle.code : '' }}</td>
+                    <td>
+                        {% if soutenance.president and soutenance.president.id == app.user.enseignant.id %}President{% endif %}
+                        {% if soutenance.rapporteur and soutenance.rapporteur.id == app.user.enseignant.id %}Rapporteur{% endif %}
+                        {% if soutenance.examinateur and soutenance.examinateur.id == app.user.enseignant.id %}Examinateur{% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5">Aucune soutenance programmee</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

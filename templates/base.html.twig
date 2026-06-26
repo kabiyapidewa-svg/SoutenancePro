@@ -1,24 +1,345 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}SoutenancePro{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚡️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
         {% block stylesheets %}
-        {% endblock %}
+        <style>
+            :root {
+                --bg-page: #0D1117;
+                --bg-surface: #161B22;
+                --bg-surface-hover: #1C2128;
+                --border-color: #2A2F38;
+                --accent: #3FB950;
+                --accent-dim: #1F4D2C;
+                --text-primary: #E6EDF3;
+                --text-secondary: #8B949E;
+                --text-faded: #565D69;
+                --danger: #F85149;
+                --font-display: 'Fraunces', Georgia, serif;
+                --font-body: 'Inter', -apple-system, sans-serif;
+            }
 
+            * { box-sizing: border-box; }
+
+            body {
+                margin: 0;
+                background: var(--bg-page);
+                color: var(--text-primary);
+                font-family: var(--font-body);
+                font-size: 15px;
+                line-height: 1.6;
+                display: flex;
+                min-height: 100vh;
+            }
+
+            h1, h2, h3 {
+                font-family: var(--font-display);
+                font-weight: 600;
+                margin: 0 0 8px;
+                letter-spacing: -0.01em;
+            }
+
+            h1 { font-size: 28px; }
+            h2 { font-size: 20px; margin-top: 32px; }
+
+            a {
+                color: var(--accent);
+                text-decoration: none;
+            }
+            a:hover { text-decoration: underline; }
+
+            nav.sidebar {
+                width: 220px;
+                flex-shrink: 0;
+                background: var(--bg-surface);
+                border-right: 1px solid var(--border-color);
+                padding: 24px 16px;
+                position: sticky;
+                top: 0;
+                height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+
+            nav.sidebar .brand {
+                font-family: var(--font-display);
+                font-size: 19px;
+                font-weight: 600;
+                color: var(--text-primary);
+                margin-bottom: 4px;
+                padding: 0 8px;
+            }
+            nav.sidebar .brand span { color: var(--accent); }
+
+            nav.sidebar .tagline {
+                font-size: 12px;
+                color: var(--text-faded);
+                padding: 0 8px;
+                margin-bottom: 28px;
+            }
+
+            nav.sidebar a {
+                display: block;
+                padding: 9px 12px;
+                border-radius: 6px;
+                color: var(--text-secondary);
+                font-size: 14px;
+                font-weight: 500;
+                margin-bottom: 2px;
+                text-decoration: none;
+                border-left: 2px solid transparent;
+            }
+            nav.sidebar a:hover {
+                background: var(--bg-surface-hover);
+                color: var(--text-primary);
+            }
+            nav.sidebar a.active {
+                background: var(--accent-dim);
+                color: var(--accent);
+                border-left-color: var(--accent);
+            }
+
+            nav.sidebar .logout {
+                margin-top: auto;
+                border-top: 1px solid var(--border-color);
+                padding-top: 16px;
+            }
+
+            main.content {
+                flex: 1;
+                padding: 40px 48px;
+                max-width: 1100px;
+            }
+
+            table.table {
+                width: 100%;
+                border-collapse: collapse;
+                background: var(--bg-surface);
+                border: 1px solid var(--border-color);
+                border-radius: 10px;
+                overflow: hidden;
+                margin-top: 16px;
+                font-size: 14px;
+            }
+            table.table thead { background: var(--bg-surface-hover); }
+            table.table th {
+                text-align: left;
+                padding: 12px 16px;
+                color: var(--text-secondary);
+                font-weight: 500;
+                font-size: 12px;
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+                border-bottom: 1px solid var(--border-color);
+            }
+            table.table td {
+                padding: 12px 16px;
+                border-bottom: 1px solid var(--border-color);
+                color: var(--text-primary);
+            }
+            table.table tbody tr:last-child td { border-bottom: none; }
+            table.table tbody tr:hover { background: var(--bg-surface-hover); }
+            table.table td a { margin-right: 12px; font-size: 13px; }
+
+            .stat-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 16px;
+                margin-top: 24px;
+            }
+            .stat-card {
+                background: var(--bg-surface);
+                border: 1px solid var(--border-color);
+                border-left: 3px solid var(--accent);
+                border-radius: 10px;
+                padding: 20px;
+            }
+            .stat-card .label {
+                font-size: 12px;
+                color: var(--text-secondary);
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+            }
+            .stat-card .value {
+                font-family: var(--font-display);
+                font-size: 34px;
+                font-weight: 600;
+                margin: 6px 0 10px;
+            }
+            .stat-card a { font-size: 13px; }
+
+            .badge {
+                display: inline-block;
+                padding: 3px 9px;
+                border-radius: 5px;
+                font-size: 12px;
+                font-weight: 500;
+                background: var(--accent-dim);
+                color: var(--accent);
+            }
+
+            form:not(.search-form) {
+                background: var(--bg-surface);
+                border: 1px solid var(--border-color);
+                border-radius: 10px;
+                padding: 24px;
+                max-width: 480px;
+                margin-top: 16px;
+            }
+            form:not(.search-form) label {
+                display: block;
+                font-size: 13px;
+                color: var(--text-secondary);
+                margin-bottom: 6px;
+                margin-top: 16px;
+            }
+            form:not(.search-form) input,
+            form:not(.search-form) select,
+            form:not(.search-form) textarea {
+                width: 100%;
+                background: var(--bg-page);
+                border: 1px solid var(--border-color);
+                border-radius: 6px;
+                padding: 9px 12px;
+                color: var(--text-primary);
+                font-family: var(--font-body);
+                font-size: 14px;
+            }
+            form:not(.search-form) input:focus,
+            form:not(.search-form) select:focus,
+            form:not(.search-form) textarea:focus {
+                outline: none;
+                border-color: var(--accent);
+            }
+
+            button, input[type="submit"] {
+                background: var(--accent);
+                color: #04230D;
+                border: none;
+                border-radius: 6px;
+                padding: 9px 18px;
+                font-family: var(--font-body);
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                margin-top: 20px;
+            }
+            button:hover, input[type="submit"]:hover { opacity: 0.9; }
+
+            .search-form {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 8px;
+            }
+            .search-form input[type="date"] {
+                background: var(--bg-surface);
+                border: 1px solid var(--border-color);
+                border-radius: 6px;
+                padding: 7px 10px;
+                color: var(--text-primary);
+                font-family: var(--font-body);
+            }
+            .search-form button {
+                margin-top: 0;
+                padding: 7px 16px;
+            }
+            .quick-actions {
+                display: flex;
+                gap: 12px;
+                flex-wrap: wrap;
+                margin-top: 12px;
+            }
+            .quick-actions a {
+                background: var(--bg-surface);
+                border: 1px solid var(--border-color);
+                color: var(--text-primary);
+                padding: 10px 16px;
+                border-radius: 8px;
+                font-size: 14px;
+                font-weight: 500;
+                text-decoration: none;
+            }
+            .quick-actions a:hover {
+                border-color: var(--accent);
+                color: var(--accent);
+            }
+
+            .empty-state {
+                color: var(--text-faded);
+                font-style: italic;
+            }
+
+            .alert {
+                background: rgba(248, 81, 73, 0.1);
+                border: 1px solid var(--danger);
+                color: var(--danger);
+                border-radius: 8px;
+                padding: 12px 16px;
+                font-size: 14px;
+                margin-bottom: 16px;
+            }
+
+            .form-group ul {
+                list-style: none;
+                padding: 0;
+                margin: 4px 0 0;
+            }
+            .form-group ul li {
+                color: var(--danger);
+                font-size: 13px;
+            }
+        </style>
+        {% endblock %}
         {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
         {% endblock %}
-
-        {% set frankenphpHotReload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphpHotReload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphpHotReload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
     </head>
     <body>
-        {% block body %}{% endblock %}
+        {% block body %}
+            {% if app.user %}
+                <nav class="sidebar">
+                    <div class="brand">Soutenance<span>Pro</span></div>
+                    <div class="tagline">Gestion academique</div>
+
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <a href="{{ path('app_admin_dashboard') }}">Tableau de bord</a>
+                        <a href="{{ path('app_etudiant_index') }}">Etudiants</a>
+                        <a href="{{ path('app_enseignant_crud_index') }}">Enseignants</a>
+                        <a href="{{ path('app_salle_index') }}">Salles</a>
+                        <a href="{{ path('app_soutenance_index') }}">Soutenances</a>
+                    {% elseif is_granted('ROLE_ENSEIGNANT') %}
+                        <a href="{{ path('app_enseignant_dashboard') }}">Tableau de bord</a>
+                        <a href="{{ path('app_enseignant_dashboard') }}">Mes soutenances</a>
+                        <a href="{{ path('app_enseignant_dashboard') }}">Mes jurys</a>
+                    {% endif %}
+
+                    <div class="logout">
+                        <a href="{{ path('app_logout') }}">Deconnexion</a>
+                    </div>
+                </nav>
+                <main class="content">
+                    {% for message in app.flashes('error') %}
+                        <div class="alert" style="margin-bottom: 16px;">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                    {% for message in app.flashes('success') %}
+                        <div style="background: rgba(63,185,80,0.1); border: 1px solid var(--accent); color: var(--accent); border-radius: 8px; padding: 12px 16px; font-size: 14px; margin-bottom: 16px;">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                    {% block content %}{% endblock %}
+                </main>
+            {% else %}
+                {% block content_guest %}{% endblock %}
+            {% endif %}
+        {% endblock %}
     </body>
 </html>

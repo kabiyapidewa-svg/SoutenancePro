@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de bord administrateur{% endblock %}
+
+{% block content %}
+    <h1>Tableau de bord administrateur</h1>
+
+    <div class="stat-grid">
+        <div class="stat-card">
+            <div class="label">Etudiants</div>
+            <div class="value">{{ nbEtudiants }}</div>
+            <a href="{{ path('app_etudiant_index') }}">Voir la liste</a>
+        </div>
+
+        <div class="stat-card">
+            <div class="label">Enseignants</div>
+            <div class="value">{{ nbEnseignants }}</div>
+            <a href="{{ path('app_enseignant_crud_index') }}">Voir la liste</a>
+        </div>
+
+        <div class="stat-card">
+            <div class="label">Salles</div>
+            <div class="value">{{ nbSalles }}</div>
+            <a href="{{ path('app_salle_index') }}">Voir la liste</a>
+        </div>
+
+        <div class="stat-card">
+            <div class="label">Soutenances</div>
+            <div class="value">{{ nbSoutenances }}</div>
+            <a href="{{ path('app_soutenance_index') }}">Voir la liste</a>
+        </div>
+    </div>
+
+    <h2>Actions rapides</h2>
+    <div class="quick-actions">
+        <a href="{{ path('app_etudiant_new') }}">+ Ajouter un etudiant</a>
+        <a href="{{ path('app_salle_new') }}">+ Ajouter une salle</a>
+        <a href="{{ path('app_soutenance_new') }}">+ Programmer une soutenance</a>
+        <a href="{{ path('app_admin_users_new') }}">+ Creer un compte</a>
+        <a href="{{ path('app_admin_users_index') }}">Gerer les comptes</a>
+    </div>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion - SoutenancePro{% endblock %}
+
+{% block content_guest %}
+<div style="
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        linear-gradient(rgba(13,17,23,0.78), rgba(13,17,23,0.93)),
+        url('https://i.pinimg.com/736x/69/44/30/6944305deadb80bb1f5313490d984109.jpg') center/cover no-repeat,
+        var(--bg-page);
+    position: relative;
+    overflow: hidden;
+">
+    <div style="
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 280px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 18px;
+        opacity: 0.5;
+        pointer-events: none;
+    ">
+        {% for i in 1..9 %}
+            <div style="width: 36px; height: {{ [140, 190, 230, 170, 260, 170, 230, 190, 140][i-1] }}px; background: linear-gradient(to top, rgba(63,185,80,0.18), rgba(63,185,80,0.02)); border-top: 2px solid rgba(63,185,80,0.35);"></div>
+        {% endfor %}
+    </div>
+
+    <div style="
+        position: relative;
+        z-index: 2;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        padding: 40px 40px 32px;
+        width: 100%;
+        max-width: 380px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    ">
+        <div style="text-align: center; margin-bottom: 28px;">
+            <div style="font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--text-primary);">
+                Soutenance<span style="color: var(--accent);">Pro</span>
+            </div>
+            <div style="font-size: 13px; color: var(--text-faded); margin-top: 4px;">
+                Gestion des soutenances de fin d'etudes
+            </div>
+        </div>
+
+        <form method="post" style="background: transparent; border: none; padding: 0; max-width: none; margin: 0;">
+            {% if error %}
+                <div class="alert">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+            {% endif %}
+
+            <label for="inputEmail">Adresse email</label>
+            <input type="email" value="{{ last_username }}" name="email" id="inputEmail" autocomplete="email" required autofocus placeholder="vous@exemple.com">
+
+            <label for="inputPassword">Mot de passe</label>
+            <input type="password" name="password" id="inputPassword" autocomplete="current-password" required placeholder="••••••••">
+
+            <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+
+            <label style="display: flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 13px; color: var(--text-secondary); cursor: pointer;">
+                <input type="checkbox" name="_remember_me" style="width: auto; margin: 0;">
+                Se souvenir de moi
+            </label>
+
+            <button type="submit" style="width: 100%; text-align: center; margin-top: 24px;">
+                Se connecter
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

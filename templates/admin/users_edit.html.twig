@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier un compte{% endblock %}
+
+{% block content %}
+    <h1>Modifier le compte de {{ user.nom }} {{ user.prenom }}</h1>
+
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button type="submit">Enregistrer les modifications</button>
+    {{ form_end(form) }}
+
+    <p style="margin-top: 16px;">
+        <a href="{{ path('app_admin_users_index') }}">Retour a la liste des comptes</a>
+    </p>
+{% endblock %}
